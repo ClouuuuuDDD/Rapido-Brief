@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CommutIQ — Rapido Product Deck | Kunj Harjai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* ── RESET & BASE ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --yellow:   #FFD700;
+    --yellow-d: #E6C200;
+    --black:    #0A0A0A;
+    --white:    #F8F5EF;
+    --grey-l:   #E8E4DC;
+    --grey-m:   #999;
+    --red:      #E8220A;
+    --green:    #0DB35A;
+    --shadow:   6px 6px 0 #0A0A0A;
+    --shadow-y: 6px 6px 0 var(--yellow);
+    --shadow-r: 6px 6px 0 var(--red);
+    --shadow-g: 6px 6px 0 var(--green);
+    --border:   3px solid #0A0A0A;
+    --font-display: 'Press Start 2P', monospace;
+    --font-body:    'VT323', monospace;
+    --font-mono:    'Space Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--black);
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.5;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── SLIDE WRAPPER ── */
+  .slide {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 48px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ── NAV BAR ── */
+  .navbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 999;
+    background: var(--black);
+    border-bottom: 3px solid var(--yellow);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 52px;
+  }
+  .nav-brand {
+    font-family: var(--font-display);
+    font-size: 10px;
+    color: var(--yellow);
+    letter-spacing: 0.05em;
+  }
+  .nav-brand span { color: var(--white); }
+  .nav-pills {
+    display: flex;
+    gap: 6px;
+  }
+  .nav-pill {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border: 2px solid var(--yellow);
+    color: var(--yellow);
+    text-decoration: none;
+    transition: background 0.1s, color 0.1s;
+  }
+  .nav-pill:hover { background: var(--yellow); color: var(--black); }
+
+  /* ══════════════════════════════════════════
+     SLIDE 1 — HERO
+  ══════════════════════════════════════════ */
+  #slide1 {
+    background: var(--black);
+    padding-top: 80px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 40px;
+    align-items: center;
+    width: 100%;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 32px;
+    height: 3px;
+    background: var(--yellow);
+  }
+
+  .hero-headline {
+    font-family: var(--font-display);
+    font-size: clamp(18px, 2.4vw, 30px);
+    color: var(--white);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+  .hero-headline .hl { color: var(--yellow); }
+
+  .hero-sub {
+    font-family: var(--font-body);
+    font-size: 22px;
+    color: var(--grey-m);
+    line-height: 1.5;
+    max-width: 540px;
+    margin-bottom: 32px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--black);
+    font-family: var(--font-display);
+    font-size: 8px;
+    padding: 8px 16px;
+    border: var(--border);
+    box-shadow: var(--shadow);
+    letter-spacing: 0.05em;
+  }
+
+  /* Stats row */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 40px;
+  }
+  .stat-box {
+    background: var(--white);
+    border: var(--border);
+    box-shadow: var(--shadow);
+    padding: 20px 16px 16px;
+    position: relative;
+  }
+  .stat-box::before {
+    content: attr(data-label);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--grey-m);
+    display: block;
+    margin-bottom: 8px;
+  }
+  .stat-num {
+    font-family: var(--font-mono);
+    font-size: clamp(24px, 3vw, 38px);
+    font-weight: 700;
+    color: var(--black);
+    display: block;
+    line-height: 1;
+  }
+  .stat-unit {
+    font-family: var(--font-body);
+    font-size: 16px;
+    color: var(--grey-m);
+    display: block;
+    margin-top: 4px;
+  }
+  .stat-box.yl { background: var(--yellow); }
+  .stat-box.yl .stat-num { color: var(--black); }
+  .stat-box.yl::before { color: rgba(0,0,0,0.5); }
+
+  /* Journey arc panel */
+  .journey-panel {
+    background: var(--white);
+    border: var(--border);
+    box-shadow: var(--shadow);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .journey-title {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--grey-m);
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--black);
+    padding-bottom: 10px;
+  }
+  .journey-stops {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .journey-leg {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .leg-line-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 28px;
+    flex-shrink: 0;
+  }
+  .leg-dot {
+    width: 16px;
+    height: 16px;
+    border: 3px solid var(--black);
+    background: var(--yellow);
+    flex-shrink: 0;
+  }
+  .leg-dot.grey { background: var(--grey-l); }
+  .leg-connector {
+    width: 3px;
+    flex: 1;
+    min-height: 20px;
+    background: var(--black);
+  }
+  .leg-connector.dashed {
+    background: repeating-linear-gradient(to bottom, var(--black) 0px, var(--black) 6px, transparent 6px, transparent 12px);
+  }
+  .leg-info {
+    padding: 2px 0 16px;
+    flex: 1;
+  }
+  .leg-label {
+    font-family: var(--font-display);
+    font-size: 7px;
+    color: var(--black);
+    line-height: 1.6;
+  }
+  .leg-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 2px 7px;
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+  .tag-own { background: var(--yellow); color: var(--black); border: 2px solid var(--black); }
+  .tag-miss { background: var(--red); color: var(--white); border: 2px solid var(--black); }
+  .tag-opp { background: var(--green); color: var(--white); border: 2px solid var(--black); }
+
+  .journey-caption {
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--grey-m);
+    border-top: 2px solid var(--grey-l);
+    padding-top: 14px;
+    margin-top: 8px;
+    line-height: 1.4;
+  }
+
+  /* ══════════════════════════════════════════
+     SLIDE 2 — PROBLEM
+  ══════════════════════════════════════════ */
+  #slide2 { background: var(--white); }
+
+  .slide-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    border-bottom: 3px solid var(--black);
+    padding-bottom: 20px;
+    gap: 24px;
+  }
+  .slide-num {
+    font-family: var(--font-display);
+    font-size: 48px;
+    color: var(--yellow);
+    line-height: 1;
+    -webkit-text-stroke: 2px var(--black);
+    flex-shrink: 0;
+  }
+  .slide-titles { flex: 1; }
+  .slide-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--grey-m);
+    margin-bottom: 6px;
+  }
+  .slide-h {
+    font-family: var(--font-display);
+    font-size: clamp(13px, 1.8vw, 20px);
+    color: var(--black);
+    line-height: 1.6;
+  }
+  .slide-h .yl { color: var(--yellow); -webkit-text-stroke: 1px var(--black); }
+
+  /* Problem cards */
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+  .prob-card {
+    border: var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .prob-card.red { box-shadow: var(--shadow-r); }
+  .prob-card.amber { box-shadow: 6px 6px 0 #E8920A; }
+  .prob-card.orange { box-shadow: 6px 6px 0 #E85A0A; }
+
+  .prob-card-top {
+    padding: 16px 16px 12px;
+    background: var(--black);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .prob-tag {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--yellow);
+  }
+  .prob-severity {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    padding: 2px 8px;
+    background: var(--red);
+    color: var(--white);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+  .prob-severity.med { background: #E8920A; }
+  .prob-severity.lo { background: #E85A0A; }
+
+  .prob-stat-area {
+    padding: 16px 16px 8px;
+    background: var(--white);
+    border-bottom: 2px solid var(--black);
+    text-align: center;
+  }
+  .prob-big {
+    font-family: var(--font-mono);
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 700;
+    color: var(--black);
+    display: block;
+    line-height: 1;
+  }
+  .prob-big-label {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--grey-m);
+    margin-top: 4px;
+    display: block;
+  }
+
+  .prob-body {
+    padding: 14px 16px;
+    background: var(--white);
+    flex: 1;
+  }
+  .prob-body p {
+    font-family: var(--font-body);
+    font-size: 17px;
+    color: var(--black);
+    line-height: 1.45;
+  }
+
+  .prob-sowhat {
+    background: var(--yellow);
+    padding: 10px 16px;
+    border-top: 2px solid var(--black);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .sowhat-label {
+    font-family: var(--font-display);
+    font-size: 7px;
+    color: var(--black);
+    flex-shrink: 0;
+    line-height: 1.8;
+  }
+  .sowhat-text {
+    font-family: var(--font-body);
+    font-size: 16px;
+    color: var(--black);
+    line-height: 1.4;
+  }
+
+  /* Insight bar */
+  .insight-bar {
+    background: var(--black);
+    border: var(--border);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    box-shadow: var(--shadow-y);
+  }
+  .insight-cell {
+    padding: 16px 20px;
+    border-right: 2px solid #333;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .insight-cell:last-child { border-right: none; }
+  .insight-lbl {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--yellow);
+  }
+  .insight-txt {
+    font-family: var(--font-body);
+    font-size: 18px;
+    color: var(--white);
+    line-height: 1.4;
+  }
+
+  /* ══════════════════════════════════════════
+     SLIDE 3 — GAP + OPPORTUNITY
+  ══════════════════════════════════════════ */
+  #slide3 { background: var(--yellow); }
+  #slide3 .slide-h { color: var(--black); }
+  #slide3 .slide-label { color: rgba(0,0,0,0.5); }
+  #slide3 .slide-num { color: var(--black); -webkit-text-stroke: 2px rgba(0,0,0,0.2); }
+  #slide3 .slide-header { border-bottom-color: var(--black); }
+
+  .gap-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+
+  /* 2×2 matrix */
+  .matrix-wrap {
+    background: var(--white);
+    border: var(--border);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .matrix-title {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--grey-m);
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--black);
+  }
+  .matrix-body {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 0;
+    aspect-ratio: 1 / 0.75;
+    border: 2px solid var(--black);
+  }
+  .quadrant {
+    padding: 14px 12px;
+    border: 1px solid rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 6px;
+    position: relative;
+  }
+  .quadrant.win { background: var(--yellow); border: 2px solid var(--black); }
+  .quadrant.defend { background: var(--grey-l); }
+  .quadrant.explore { background: #f0f0f0; }
+  .quadrant.caution { background: #ffe0dc; }
+  .q-label {
+    font-family: var(--font-display);
+    font-size: 7px;
+    color: var(--black);
+    line-height: 1.6;
+  }
+  .q-sub {
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: #555;
+    line-height: 1.3;
+  }
+  .q-star {
+    position: absolute;
+    top: 8px; right: 8px;
+    font-size: 20px;
+    line-height: 1;
+  }
+  .q-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border: 2px solid var(--black);
+    background: var(--black);
+    color: var(--yellow);
+    align-self: flex-start;
+  }
+  .matrix-axis-x {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--black);
+    margin-top: 4px;
+  }
+  .matrix-axis-y-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+  .matrix-axis-y {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--black);
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    white-space: nowrap;
+  }
+  .axis-arrow {
+    font-size: 16px;
+    color: var(--black);
+    line-height: 1;
+  }
+
+  /* Gap table */
+  .gap-table-wrap {
+    background: var(--white);
+    border: var(--border);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .gap-table-title {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    background: var(--black);
+    color: var(--yellow);
+    border-bottom: 2px solid var(--black);
+  }
+  .gap-table {
+    width: 100%;
+    border-collapse: collapse;
+    flex: 1;
+  }
+  .gap-table th {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 10px 12px;
+    background: var(--black);
+    color: var(--yellow);
+    text-align: left;
+    border-right: 1px solid #333;
+  }
+  .gap-table th:last-child { border-right: none; }
+  .gap-table td {
+    font-family: var(--font-body);
+    font-size: 16px;
+    padding: 10px 12px;
+    border-right: 2px solid var(--black);
+    border-bottom: 2px solid var(--grey-l);
+    vertical-align: middle;
+    color: var(--black);
+    line-height: 1.35;
+  }
+  .gap-table td:last-child { border-right: none; }
+  .gap-table tr:last-child td { border-bottom: none; }
+  .gap-table tr:nth-child(even) td { background: var(--grey-l); }
+  .pill {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border: 2px solid var(--black);
+  }
+  .pill-r { background: var(--red); color: var(--white); }
+  .pill-g { background: var(--green); color: var(--white); }
+
+  /* Moat bar */
+  .moat-bar {
+    background: var(--black);
+    border: var(--border);
+    box-shadow: var(--shadow);
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .moat-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+  .moat-text-wrap {}
+  .moat-label {
+    font-family: var(--font-display);
+    font-size: 8px;
+    color: var(--yellow);
+    margin-bottom: 4px;
+    letter-spacing: 0.05em;
+  }
+  .moat-text {
+    font-family: var(--font-body);
+    font-size: 19px;
+    color: var(--white);
+    line-height: 1.4;
+  }
+  .moat-text strong { color: var(--yellow); }
+
+  /* ══════════════════════════════════════════
+     SLIDE 4 — FEATURE
+  ══════════════════════════════════════════ */
+  #slide4 { background: var(--black); }
+  #slide4 .slide-header { border-bottom-color: #333; }
+  #slide4 .slide-label { color: var(--grey-m); }
+  #slide4 .slide-h { color: var(--white); }
+  #slide4 .slide-h .yl { color: var(--yellow); -webkit-text-stroke: 0; }
+  #slide4 .slide-num { color: var(--yellow); }
+
+  /* User flow */
+  .flow-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    margin-bottom: 24px;
+    border: var(--border);
+    box-shadow: var(--shadow-y);
+    overflow: hidden;
+  }
+  .flow-step {
+    background: var(--white);
+    border-right: 3px solid var(--black);
+    display: flex;
+    flex-direction: column;
+  }
+  .flow-step:last-child { border-right: none; }
+  .flow-step-head {
+    background: var(--yellow);
+    padding: 10px 12px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--black);
+  }
+  .flow-num {
+    font-family: var(--font-display);
+    font-size: 8px;
+    color: var(--black);
+  }
+  .flow-icon {
+    font-size: 18px;
+    line-height: 1;
+  }
+  .flow-step-body { padding: 14px 12px; flex: 1; }
+  .flow-step-label {
+    font-family: var(--font-display);
+    font-size: 7px;
+    color: var(--black);
+    margin-bottom: 8px;
+    line-height: 1.7;
+  }
+  .flow-step-desc {
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: #333;
+    line-height: 1.4;
+  }
+
+  /* City pass cards */
+  .city-pass-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+  .pass-card {
+    border: var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .pass-card.base { box-shadow: var(--shadow); }
+  .pass-card.new-pass { box-shadow: var(--shadow-y); }
+  .pass-card.premium { box-shadow: var(--shadow-y); }
+
+  .pass-card-top {
+    padding: 16px 16px 12px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .pass-card.base .pass-card-top { background: var(--grey-l); }
+  .pass-card.new-pass .pass-card-top { background: var(--yellow); }
+  .pass-card.premium .pass-card-top { background: var(--black); }
+
+  .pass-name {
+    font-family: var(--font-display);
+    font-size: 9px;
+    color: var(--black);
+    line-height: 1.6;
+  }
+  .pass-card.premium .pass-name { color: var(--yellow); }
+  .pass-new-badge {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 3px 8px;
+    background: var(--black);
+    color: var(--yellow);
+    border: 2px solid var(--black);
+    flex-shrink: 0;
+  }
+
+  .pass-body {
+    flex: 1;
+    padding: 14px 16px;
+    background: var(--white);
+  }
+  .pass-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-family: var(--font-body);
+    font-size: 17px;
+    color: var(--black);
+    line-height: 1.3;
+  }
+  .pass-check { color: var(--green); font-weight: 700; flex-shrink: 0; }
+  .pass-cross { color: var(--grey-m); font-weight: 700; flex-shrink: 0; }
+
+  .pass-footer {
+    border-top: 2px solid var(--black);
+    padding: 10px 16px;
+    font-family: var(--font-display);
+    font-size: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .pass-card.base .pass-footer { background: var(--grey-l); color: var(--black); }
+  .pass-card.new-pass .pass-footer { background: var(--yellow); color: var(--black); }
+  .pass-card.premium .pass-footer { background: var(--black); color: var(--yellow); }
+
+  /* Captain strip */
+  .captain-strip {
+    background: #111;
+    border: var(--border);
+    box-shadow: var(--shadow);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    overflow: hidden;
+  }
+  .cap-cell {
+    padding: 16px 20px;
+    border-right: 2px solid #333;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .cap-cell:last-child { border-right: none; }
+  .cap-lbl {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--yellow);
+  }
+  .cap-txt {
+    font-family: var(--font-body);
+    font-size: 17px;
+    color: var(--white);
+    line-height: 1.4;
+  }
+  .cap-notif {
+    background: #1a1a1a;
+    border: 2px solid var(--yellow);
+    padding: 10px 14px;
+    margin-top: 4px;
+  }
+  .cap-notif-title {
+    font-family: var(--font-display);
+    font-size: 7px;
+    color: var(--yellow);
+    margin-bottom: 4px;
+  }
+  .cap-notif-body {
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--white);
+    line-height: 1.4;
+  }
+
+  /* ══════════════════════════════════════════
+     SLIDE 5 — IMPACT
+  ══════════════════════════════════════════ */
+  #slide5 { background: var(--white); }
+
+  .impact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+
+  /* Behavioral pillars */
+  .pillar-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pillar-card {
+    border: var(--border);
+    display: flex;
+    overflow: hidden;
+  }
+  .pillar-accent {
+    width: 8px;
+    flex-shrink: 0;
+  }
+  .pillar-accent.habit { background: var(--yellow); }
+  .pillar-accent.lock { background: var(--red); }
+  .pillar-accent.sync { background: var(--green); }
+  .pillar-inner {
+    padding: 14px 16px;
+    flex: 1;
+    background: var(--white);
+  }
+  .pillar-label {
+    font-family: var(--font-display);
+    font-size: 7px;
+    color: var(--black);
+    margin-bottom: 6px;
+    letter-spacing: 0.05em;
+  }
+  .pillar-body {
+    font-family: var(--font-body);
+    font-size: 17px;
+    color: #333;
+    line-height: 1.45;
+    margin-bottom: 8px;
+  }
+  .pillar-evidence {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--grey-m);
+    letter-spacing: 0.06em;
+    border-top: 1px solid var(--grey-l);
+    padding-top: 8px;
+    line-height: 1.5;
+  }
+
+  /* Metrics panel */
+  .metrics-panel {
+    background: var(--black);
+    border: var(--border);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .metrics-header {
+    background: var(--yellow);
+    border-bottom: var(--border);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .metrics-header-label {
+    font-family: var(--font-display);
+    font-size: 8px;
+    color: var(--black);
+  }
+  .metrics-header-sub {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    color: rgba(0,0,0,0.6);
+    letter-spacing: 0.08em;
+  }
+  .metric-row {
+    padding: 12px 16px;
+    border-bottom: 1px solid #222;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    align-items: center;
+  }
+  .metric-row:last-child { border-bottom: none; }
+  .metric-kpi {
+    font-family: var(--font-body);
+    font-size: 17px;
+    color: var(--white);
+    line-height: 1.3;
+  }
+  .metric-kpi small {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--grey-m);
+    letter-spacing: 0.06em;
+    margin-top: 2px;
+  }
+  .metric-target {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--yellow);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .metric-bar-wrap {
+    margin-top: 4px;
+    height: 4px;
+    background: #333;
+    width: 100%;
+  }
+  .metric-bar {
+    height: 100%;
+    background: var(--yellow);
+  }
+
+  /* Risk table */
+  .risk-table-wrap {
+    background: var(--white);
+    border: var(--border);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .risk-table-title {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 10px 16px;
+    background: var(--black);
+    color: var(--yellow);
+    border-bottom: 2px solid var(--black);
+  }
+  .risk-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .risk-table th {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    background: #111;
+    color: var(--grey-m);
+    text-align: left;
+    border-right: 1px solid #333;
+  }
+  .risk-table th:last-child { border-right: none; }
+  .risk-table td {
+    font-family: var(--font-body);
+    font-size: 16px;
+    padding: 10px 14px;
+    border-right: 2px solid var(--grey-l);
+    border-bottom: 2px solid var(--grey-l);
+    color: var(--black);
+    vertical-align: middle;
+  }
+  .risk-table td:last-child { border-right: none; }
+  .risk-table tr:last-child td { border-bottom: none; }
+  .risk-table tr:nth-child(even) td { background: var(--grey-l); }
+  .lik-low  { background: var(--green) !important; color: var(--white); }
+  .lik-med  { background: #E8920A !important; color: var(--white); }
+  .lik-high { background: var(--red) !important; color: var(--white); }
+
+  /* ══════════════════════════════════════════
+     SLIDE 6 — CTA
+  ══════════════════════════════════════════ */
+  #slide6 {
+    background: var(--black);
+    align-items: center;
+    text-align: center;
+    padding-top: 80px;
+  }
+
+  .cta-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    width: 100%;
+  }
+
+  .cta-headline {
+    font-family: var(--font-display);
+    font-size: clamp(14px, 2vw, 22px);
+    color: var(--yellow);
+    line-height: 1.7;
+    letter-spacing: 0.04em;
+  }
+
+  .cta-quote {
+    background: #111;
+    border: var(--border);
+    border-left: 8px solid var(--yellow);
+    box-shadow: var(--shadow-y);
+    padding: 24px 32px;
+    text-align: left;
+    max-width: 720px;
+    width: 100%;
+  }
+  .cta-quote p {
+    font-family: var(--font-body);
+    font-size: 21px;
+    color: var(--white);
+    line-height: 1.65;
+  }
+
+  .contact-card {
+    border: 3px solid var(--yellow);
+    box-shadow: var(--shadow-y);
+    padding: 28px 40px;
+    background: transparent;
+    min-width: 420px;
+  }
+  .contact-name {
+    font-family: var(--font-display);
+    font-size: 14px;
+    color: var(--yellow);
+    margin-bottom: 16px;
+    letter-spacing: 0.06em;
+  }
+  .contact-detail {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--white);
+    margin-bottom: 8px;
+    letter-spacing: 0.06em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+  }
+  .contact-detail .icon { color: var(--yellow); }
+
+  .bring-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    width: 100%;
+    max-width: 780px;
+  }
+  .bring-card {
+    background: #111;
+    border: 2px solid #333;
+    padding: 16px;
+    text-align: left;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .bring-card:hover {
+    border-color: var(--yellow);
+    box-shadow: 4px 4px 0 var(--yellow);
+  }
+  .bring-title {
+    font-family: var(--font-display);
+    font-size: 7px;
+    color: var(--yellow);
+    margin-bottom: 8px;
+    line-height: 1.7;
+  }
+  .bring-desc {
+    font-family: var(--font-body);
+    font-size: 16px;
+    color: var(--grey-m);
+    line-height: 1.4;
+  }
+
+  /* Recap strip */
+  .recap-strip {
+    background: #111;
+    border-top: 2px solid #222;
+    width: 100%;
+    padding: 14px 48px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0;
+  }
+  .recap-cell {
+    padding: 0 12px;
+    border-right: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .recap-cell:first-child { padding-left: 0; }
+  .recap-cell:last-child { border-right: none; padding-right: 0; }
+  .recap-n {
+    font-family: var(--font-display);
+    font-size: 8px;
+    color: var(--yellow);
+  }
+  .recap-t {
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--grey-m);
+    line-height: 1.3;
+  }
+
+  /* ── SECTION DIVIDER ── */
+  .divider {
+    width: 100%;
+    height: 6px;
+    background: repeating-linear-gradient(90deg, var(--yellow) 0px, var(--yellow) 12px, var(--black) 12px, var(--black) 24px);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .slide { animation: fadeUp 0.4s ease both; }
+
+  /* ── SCROLL PROGRESS ── */
+  #progress {
+    position: fixed;
+    top: 52px; left: 0;
+    height: 3px;
+    background: var(--yellow);
+    z-index: 998;
+    transition: width 0.1s linear;
+  }
+</style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div id="progress"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-brand">RAPIDO <span>× CommutIQ</span></div>
+  <div class="nav-pills">
+    <a class="nav-pill" href="#slide1">HOOK</a>
+    <a class="nav-pill" href="#slide2">PROBLEM</a>
+    <a class="nav-pill" href="#slide3">OPPORTUNITY</a>
+    <a class="nav-pill" href="#slide4">FEATURE</a>
+    <a class="nav-pill" href="#slide5">IMPACT</a>
+    <a class="nav-pill" href="#slide6">CTA</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════
+     SLIDE 1 — HERO
+══════════════════════════════════════ -->
+<section class="slide" id="slide1">
+  <div class="hero-grid">
+
+    <!-- LEFT: Copy -->
+    <div>
+      <div class="hero-eyebrow">PRODUCT INTERNSHIP APPLICATION — KUNJ HARJAI</div>
+      <h1 class="hero-headline">
+        BUILD INDIA'S FIRST<br>
+        <span class="hl">MULTIMODAL</span><br>
+        COMMUTE OS
+      </h1>
+      <p class="hero-sub">
+        Rapido owns India's 5 km hop — but the daily commuter takes 4 hops. Right now, Rapido captures just one.
+      </p>
+      <div class="hero-badge">★ STRATEGIC DECK: CommutIQ PRODUCT CONCEPT</div>
+
+      <div class="stat-row">
+        <div class="stat-box yl" data-label="DAILY RIDES">
+          <span class="stat-num">3.3M+</span>
+          <span class="stat-unit">across bike, auto, cab</span>
+        </div>
+        <div class="stat-box" data-label="MONTHLY ACTIVE USERS">
+          <span class="stat-num">31.8M</span>
+          <span class="stat-unit">vs Uber's 33.6M — gap is closeable</span>
+        </div>
+        <div class="stat-box" data-label="RIDES COMPLETED">
+          <span class="stat-num">1B+</span>
+          <span class="stat-unit">since 2015 — scale is proven</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Journey Panel -->
+    <div class="journey-panel">
+      <div class="journey-title">▶ USER COMMUTE JOURNEY — WHERE RAPIDO WINS + LOSES</div>
+      <div class="journey-stops">
+
+        <div class="journey-leg">
+          <div class="leg-line-col">
+            <div class="leg-dot"></div>
+            <div class="leg-connector"></div>
+          </div>
+          <div class="leg-info">
+            <div class="leg-label">🏠 HOME</div>
+            <div class="leg-tag tag-own">RAPIDO CAPTURES</div>
+          </div>
+        </div>
+
+        <div class="journey-leg">
+          <div class="leg-line-col">
+            <div class="leg-dot"></div>
+            <div class="leg-connector dashed"></div>
+          </div>
+          <div class="leg-info">
+            <div class="leg-label">🛵 BIKE TO METRO (5 km)</div>
+            <div class="leg-tag tag-own">RAPIDO CAPTURES</div>
+          </div>
+        </div>
+
+        <div class="journey-leg">
+          <div class="leg-line-col">
+            <div class="leg-dot grey"></div>
+            <div class="leg-connector dashed"></div>
+          </div>
+          <div class="leg-info">
+            <div class="leg-label">🚇 METRO RIDE (15 km)</div>
+            <div class="leg-tag tag-miss">RAPIDO MISSES</div>
+          </div>
+        </div>
+
+        <div class="journey-leg">
+          <div class="leg-line-col">
+            <div class="leg-dot grey"></div>
+            <div class="leg-connector"></div>
+          </div>
+          <div class="leg-info">
+            <div class="leg-label">🛺 AUTO FROM EXIT (3 km)</div>
+            <div class="leg-tag tag-miss">RAPIDO MISSES</div>
+          </div>
+        </div>
+
+        <div class="journey-leg">
+          <div class="leg-line-col">
+            <div class="leg-dot"></div>
+          </div>
+          <div class="leg-info">
+            <div class="leg-label">🏢 OFFICE</div>
+            <div class="leg-tag tag-opp">CommutIQ OWNS ALL 4 LEGS</div>
+          </div>
+        </div>
+
+      </div>
+      <div class="journey-caption">
+        Rapido currently captures <strong>~25%</strong> of a typical urban commuter's daily journey. CommutIQ chains all 4 legs into one seamless product.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════
+     SLIDE 2 — PROBLEM
+══════════════════════════════════════ -->
+<section class="slide" id="slide2">
+  <div class="slide-header">
+    <div class="slide-num">02</div>
+    <div class="slide-titles">
+      <div class="slide-label">PROBLEM ANALYSIS — RESEARCH-VALIDATED</div>
+      <h2 class="slide-h">THREE CRACKS SPLIT <span class="yl">RAPIDO'S</span> GROWTH STORY</h2>
+    </div>
+  </div>
+
+  <div class="problem-grid">
+
+    <!-- Problem 1 -->
+    <div class="prob-card red">
+      <div class="prob-card-top">
+        <span class="prob-tag">USER TRUST COLLAPSE</span>
+        <span class="prob-severity">HIGH</span>
+      </div>
+      <div class="prob-stat-area">
+        <span class="prob-big">2×</span>
+        <span class="prob-big-label">COMPLAINTS FILED IN 12 MONTHS (JUN 2024 – JUL 2025)</span>
+      </div>
+      <div class="prob-body">
+        <p>1,224 consumer complaints in 12 months — doubled from prior period. CCPA fined Rapido ₹10L for deceptive pricing ads. Karnataka minister flagged autos charging ₹184 for a 4 km trip as "daylight robbery."</p>
+      </div>
+      <div class="prob-sowhat">
+        <span class="sowhat-label">SO WHAT?</span>
+        <span class="sowhat-text">Every unresolved complaint = a churned Power Pass subscriber. Trust is the subscription's foundation.</span>
+      </div>
+    </div>
+
+    <!-- Problem 2 -->
+    <div class="prob-card amber">
+      <div class="prob-card-top">
+        <span class="prob-tag">THE LOST MIDDLE MILE</span>
+        <span class="prob-severity med">MEDIUM-HIGH</span>
+      </div>
+      <div class="prob-stat-area">
+        <span class="prob-big">4</span>
+        <span class="prob-big-label">LEGS IN A TYPICAL COMMUTE — RAPIDO CAPTURES 1</span>
+      </div>
+      <div class="prob-body">
+        <p>Delhi Metro integration launched in 2025 is only a ₹25 flat promo — not a product. Shuttle services (Cityflo, Uber Shuttl) are growing 53% YoY by owning fixed-route commuter journeys Rapido is ignoring.</p>
+      </div>
+      <div class="prob-sowhat">
+        <span class="sowhat-label">SO WHAT?</span>
+        <span class="sowhat-text">The daily commuter opens 3 apps every morning. Rapido should be the only one they need.</span>
+      </div>
+    </div>
+
+    <!-- Problem 3 -->
+    <div class="prob-card orange">
+      <div class="prob-card-top">
+        <span class="prob-tag">SUPPLY SIDE FRAGILITY</span>
+        <span class="prob-severity lo">MEDIUM</span>
+      </div>
+      <div class="prob-stat-area">
+        <span class="prob-big">40%</span>
+        <span class="prob-big-label">OF CAPTAINS EARN UNDER ₹15,000 / MONTH</span>
+      </div>
+      <div class="prob-body">
+        <p>Nationwide captain strike (Feb 7, 2026) disrupted services. Captains report being paid for algorithmic routes, not actual routes — viral outrage on X with 1,400+ Reddit upvotes. Drop-off is highest after first few rides.</p>
+      </div>
+      <div class="prob-sowhat">
+        <span class="sowhat-label">SO WHAT?</span>
+        <span class="sowhat-text">Captain churn → supply gaps → longer wait times → rider churn → Uber wins. The loop is direct.</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="insight-bar">
+    <div class="insight-cell">
+      <span class="insight-lbl">◈ COMPETITIVE SIGNAL</span>
+      <span class="insight-txt">Rapido trails Uber's MAU by only 1.8M. But trust gap is widening faster than ride volume is growing.</span>
+    </div>
+    <div class="insight-cell">
+      <span class="insight-lbl">◈ MARKET SIGNAL</span>
+      <span class="insight-txt">Shuttle services grew 53% YoY (Cityflo FY25) by owning the fixed-route commuter habit Rapido vacated.</span>
+    </div>
+    <div class="insight-cell">
+      <span class="insight-lbl">◈ PRODUCT SIGNAL</span>
+      <span class="insight-txt">GPS accuracy went from 60% → 95% via Google Maps. Infrastructure exists. Product layer is missing.</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════
+     SLIDE 3 — GAP + OPPORTUNITY
+══════════════════════════════════════ -->
+<section class="slide" id="slide3">
+  <div class="slide-header">
+    <div class="slide-num">03</div>
+    <div class="slide-titles">
+      <div class="slide-label">COMPETITIVE POSITIONING — OPPORTUNITY MAPPING</div>
+      <h2 class="slide-h">RAPIDO WINS RIDES. LOSES THE JOURNEY.</h2>
+    </div>
+  </div>
+
+  <div class="gap-grid">
+
+    <!-- 2×2 Matrix -->
+    <div class="matrix-wrap">
+      <div class="matrix-title">OPPORTUNITY MATRIX — RAPIDO ADVANTAGE vs. COMPETITIVE THREAT</div>
+      <div style="display:flex; gap: 8px; align-items: stretch;">
+        <div style="display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding: 4px 0;">
+          <span style="font-family:var(--font-mono);font-size:8px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--black);writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;">HIGH ADVANTAGE ↑</span>
+          <span style="font-family:var(--font-mono);font-size:8px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--grey-m);writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;">LOW ADVANTAGE ↓</span>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:4px;">
+          <div class="matrix-body">
+            <!-- Top Left: WIN -->
+            <div class="quadrant win">
+              <span class="q-star">★</span>
+              <span class="q-label">CommutIQ<br>City Pass</span>
+              <span class="q-sub">High advantage, low threat — claim NOW</span>
+              <span class="q-badge">WIN ZONE</span>
+            </div>
+            <!-- Top Right: DEFEND -->
+            <div class="quadrant defend">
+              <span class="q-label">Power Pass<br>(Existing)</span>
+              <span class="q-sub">Strong position, protect from copycats</span>
+            </div>
+            <!-- Bottom Left: EXPLORE -->
+            <div class="quadrant explore">
+              <span class="q-label">Parcel<br>Delivery</span>
+              <span class="q-sub">Low advantage, low threat — explore carefully</span>
+            </div>
+            <!-- Bottom Right: CAUTION -->
+            <div class="quadrant caution">
+              <span class="q-label">Cabs<br>(Uber/Ola)</span>
+              <span class="q-sub">Low advantage, Uber entrenched — caution</span>
+            </div>
+          </div>
+          <div class="matrix-axis-x">
+            <span>← LOW THREAT</span>
+            <span>HIGH THREAT →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gap Table -->
+    <div class="gap-table-wrap">
+      <div class="gap-table-title">PRODUCT GAP ANALYSIS — WHAT EXISTS vs. WHAT'S MISSING</div>
+      <table class="gap-table">
+        <thead>
+          <tr>
+            <th>WHAT EXISTS</th>
+            <th>WHAT'S MISSING</th>
+            <th>REVENUE IMPACT</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Delhi Metro promo (₹25 flat)</td>
+            <td><span class="pill pill-r">MISSING</span><br>Metro schedule + ride chaining</td>
+            <td><span class="pill pill-g">IMPACT</span><br>Power Pass → City Pass upsell</td>
+          </tr>
+          <tr>
+            <td>Power Pass (ride subscription)</td>
+            <td><span class="pill pill-r">MISSING</span><br>Multi-modal bundled subscription</td>
+            <td><span class="pill pill-g">IMPACT</span><br>ARPU ↑ est. 35–50%</td>
+          </tr>
+          <tr>
+            <td>SaaS captain model</td>
+            <td><span class="pill pill-r">MISSING</span><br>Dynamic captain pre-positioning</td>
+            <td><span class="pill pill-g">IMPACT</span><br>Captain utilization ↑</td>
+          </tr>
+          <tr>
+            <td>95% GPS accuracy</td>
+            <td><span class="pill pill-r">MISSING</span><br>Commute graph intelligence layer</td>
+            <td><span class="pill pill-g">IMPACT</span><br>Matching efficiency ↑</td>
+          </tr>
+          <tr>
+            <td>Flexi Fare (user sets price)</td>
+            <td><span class="pill pill-r">MISSING</span><br>Predicted fare windows by time</td>
+            <td><span class="pill pill-g">IMPACT</span><br>Surge complaints ↓ 20–30%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <div class="moat-bar">
+    <div class="moat-icon">🏰</div>
+    <div class="moat-text-wrap">
+      <div class="moat-label">COMPETITIVE MOAT</div>
+      <div class="moat-text">Metro partnerships take <strong>2–3 years</strong> to build. Rapido already has Delhi Metro. <strong>Ola and Uber don't.</strong> First mover in multimodal integration = platform OS status. The window to own this category is now.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════
+     SLIDE 4 — FEATURE
+══════════════════════════════════════ -->
+<section class="slide" id="slide4">
+  <div class="slide-header">
+    <div class="slide-num">04</div>
+    <div class="slide-titles">
+      <div class="slide-label">FEATURE RECOMMENDATION — PRODUCT SPEC</div>
+      <h2 class="slide-h">LAUNCH <span class="yl">CommutIQ</span> — RAPIDO'S COMMUTE BRAIN</h2>
+    </div>
+  </div>
+
+  <!-- 5-step user flow -->
+  <div class="flow-strip">
+    <div class="flow-step">
+      <div class="flow-step-head">
+        <span class="flow-num">01</span>
+        <span class="flow-icon">🔍</span>
+      </div>
+      <div class="flow-step-body">
+        <div class="flow-step-label">DETECT ROUTINE</div>
+        <div class="flow-step-desc">App learns origin + destination from repeat behavior. Activates after 3 commutes on same route.</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-head">
+        <span class="flow-num">02</span>
+        <span class="flow-icon">🗺️</span>
+      </div>
+      <div class="flow-step-body">
+        <div class="flow-step-label">PLAN FULL JOURNEY</div>
+        <div class="flow-step-desc">CommutIQ shows complete route: Bike → Metro → Auto with time + locked price preview.</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-head">
+        <span class="flow-num">03</span>
+        <span class="flow-icon">🔗</span>
+      </div>
+      <div class="flow-step-body">
+        <div class="flow-step-label">CHAIN THE LEGS</div>
+        <div class="flow-step-desc">Metro departs 8:47 AM. App auto-books auto to arrive at station at 8:44 — 3 min buffer built in.</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-head">
+        <span class="flow-num">04</span>
+        <span class="flow-icon">📱</span>
+      </div>
+      <div class="flow-step-body">
+        <div class="flow-step-label">AUTO-BOOK LAST MILE</div>
+        <div class="flow-step-desc">Captain positioned near metro exit 5 mins before arrival. Zero wait time. One tap confirmation.</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-head">
+        <span class="flow-num">05</span>
+        <span class="flow-icon">✅</span>
+      </div>
+      <div class="flow-step-body">
+        <div class="flow-step-label">ONE-TAP PAYMENT</div>
+        <div class="flow-step-desc">City Pass covers all legs. No cash, no surge, no friction. UPI-linked with auto-deduct option.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- City Pass Pricing -->
+  <div class="city-pass-grid">
+    <div class="pass-card base">
+      <div class="pass-card-top">
+        <span class="pass-name">POWER PASS<br>(EXISTING)</span>
+      </div>
+      <div class="pass-body">
+        <div class="pass-feature"><span class="pass-check">✓</span> Bike + Auto rides</div>
+        <div class="pass-feature"><span class="pass-check">✓</span> Surge-free booking</div>
+        <div class="pass-feature"><span class="pass-check">✓</span> Save up to 45%</div>
+        <div class="pass-feature"><span class="pass-cross">✗</span> Metro credits</div>
+        <div class="pass-feature"><span class="pass-cross">✗</span> Commute scheduling</div>
+        <div class="pass-feature"><span class="pass-cross">✗</span> Pre-positioned captain</div>
+      </div>
+      <div class="pass-footer">
+        BASE TIER
+        <span>→</span>
+      </div>
+    </div>
+
+    <div class="pass-card new-pass">
+      <div class="pass-card-top">
+        <span class="pass-name">CITY PASS<br>(NEW)</span>
+        <span class="pass-new-badge">★ NEW</span>
+      </div>
+      <div class="pass-body">
+        <div class="pass-feature"><span class="pass-check">✓</span> Bike + Auto + Metro credits</div>
+        <div class="pass-feature"><span class="pass-check">✓</span> Surge-free on all legs</div>
+        <div class="pass-feature"><span class="pass-check">✓</span> CommutIQ scheduling</div>
+        <div class="pass-feature"><span class="pass-check">✓</span> Priority captain match</div>
+        <div class="pass-feature"><span class="pass-check">✓</span> Save 45%+ across all modes</div>
+        <div class="pass-feature"><span class="pass-cross">✗</span> Cab coverage</div>
+      </div>
+      <div class="pass-footer">
+        MID TIER — ARPU +35%
+        <span>→</span>
+      </div>
+    </div>
+
+    <div class="pass-card premium">
+      <div class="pass-card-top">
+        <span class="pass-name">CITY PASS+<br>(PREMIUM)</span>
+      </div>
+      <div class="pass-body">
+        <div class="pass-feature"><span class="pass-check">✓</span> All City Pass benefits</div>
+        <div class="pass-feature"><span class="pass-check">✓</span> Cab coverage included</div>
+        <div class="pass-feature"><span class="pass-check">✓</span> Guaranteed &lt;3 min wait</div>
+        <div class="pass-feature"><span class="pass-check">✓</span> Priority support 24/7</div>
+        <div class="pass-feature"><span class="pass-check">✓</span> Save 50%+ total commute</div>
+        <div class="pass-feature"><span class="pass-check">✓</span> Earn captain karma points</div>
+      </div>
+      <div class="pass-footer">
+        PREMIUM — ARPU +50%
+        <span>→</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Captain pre-positioning -->
+  <div class="captain-strip">
+    <div class="cap-cell">
+      <span class="cap-lbl">⚡ CAPTAIN PRE-POSITIONING</span>
+      <span class="cap-txt">CommutIQ predicts demand spikes around metro stations 15 minutes before peak, nudging captains into position.</span>
+    </div>
+    <div class="cap-cell">
+      <span class="cap-lbl">📍 HOW IT WORKS</span>
+      <div class="cap-notif">
+        <div class="cap-notif-title">RAPIDO CAPTAIN ALERT</div>
+        <div class="cap-notif-body">Metro 7 arrives Rajiv Chowk at 8:52 AM. 34 rides estimated. Accept zone now? <strong style="color:var(--yellow)">→ TAP TO POSITION</strong></div>
+      </div>
+    </div>
+    <div class="cap-cell">
+      <span class="cap-lbl">📈 TWO-SIDED WIN</span>
+      <span class="cap-txt">Pre-positioned captains → zero wait for riders → higher earnings per hour → lower captain churn → better supply → more rides. Virtuous loop.</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════
+     SLIDE 5 — IMPACT
+══════════════════════════════════════ -->
+<section class="slide" id="slide5">
+  <div class="slide-header">
+    <div class="slide-num">05</div>
+    <div class="slide-titles">
+      <div class="slide-label">BEHAVIORAL LOGIC + PROJECTED IMPACT</div>
+      <h2 class="slide-h">BEHAVIOR + DATA MAKE <span class="yl">CommutIQ</span> INEVITABLE</h2>
+    </div>
+  </div>
+
+  <div class="impact-grid">
+
+    <!-- Behavioral pillars -->
+    <div class="pillar-stack">
+
+      <div class="pillar-card">
+        <div class="pillar-accent habit"></div>
+        <div class="pillar-inner">
+          <div class="pillar-label">▶ PILLAR 01 — HABIT FORMATION</div>
+          <div class="pillar-body">
+            Surge anxiety triggers the commuter's app open. CommutIQ resolves it with a locked fare and planned journey — instant reward. Repeat daily. Rapido replaces Google Maps as the first screen every morning.
+          </div>
+          <div class="pillar-evidence">EVIDENCE: Power Pass users book at higher frequency. Subscription removes friction = habit loop activation.</div>
+        </div>
+      </div>
+
+      <div class="pillar-card">
+        <div class="pillar-accent lock"></div>
+        <div class="pillar-inner">
+          <div class="pillar-label">▶ PILLAR 02 — SWITCHING COST</div>
+          <div class="pillar-body">
+            CommutIQ learns your commute over 7–14 days. Personalized metro timing + pre-positioned captains = accuracy no competitor can match. Switching to Uber means losing 2 weeks of learning plus surge protection.
+          </div>
+          <div class="pillar-evidence">EVIDENCE: Netflix retention logic — personalized content raises switching cost. Here: personalized route = same lock-in.</div>
+        </div>
+      </div>
+
+      <div class="pillar-card">
+        <div class="pillar-accent sync"></div>
+        <div class="pillar-inner">
+          <div class="pillar-label">▶ PILLAR 03 — SUPPLY–DEMAND SYNC</div>
+          <div class="pillar-body">
+            Pre-positioned captains near metro exits cut wait times. Lower wait → higher booking completion. Higher completion → more rides per hour. More rides → higher captain earnings → lower churn. Loop compounds.
+          </div>
+          <div class="pillar-evidence">EVIDENCE: Bonus incentive feature boosted captain retention 4× + revenue 23% in 6 months (Rapido case study, 2023).</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Metrics panel -->
+    <div class="metrics-panel">
+      <div class="metrics-header">
+        <span class="metrics-header-label">PROJECTED IMPACT — 12 MONTHS</span>
+        <span class="metrics-header-sub">CONSERVATIVE ESTIMATES</span>
+      </div>
+
+      <div class="metric-row">
+        <div>
+          <div class="metric-kpi">Power Pass → City Pass Conversion<small>FROM ZERO (CITY PASS DOESN'T EXIST YET)</small></div>
+          <div class="metric-bar-wrap"><div class="metric-bar" style="width:17%"></div></div>
+        </div>
+        <div class="metric-target">15–20%<br><span style="font-size:10px;color:var(--grey-m)">OF PASS BASE</span></div>
+      </div>
+
+      <div class="metric-row">
+        <div>
+          <div class="metric-kpi">ARPU for City Pass Subscribers<small>VS. POWER PASS BASELINE</small></div>
+          <div class="metric-bar-wrap"><div class="metric-bar" style="width:40%"></div></div>
+        </div>
+        <div class="metric-target">+35–45%<br><span style="font-size:10px;color:var(--grey-m)">UPLIFT</span></div>
+      </div>
+
+      <div class="metric-row">
+        <div>
+          <div class="metric-kpi">Daily Active Users (DAU)<small>COMMUTER DAILY HABIT FORMATION</small></div>
+          <div class="metric-bar-wrap"><div class="metric-bar" style="width:10%"></div></div>
+        </div>
+        <div class="metric-target">+8–12%<br><span style="font-size:10px;color:var(--grey-m)">INCREASE</span></div>
+      </div>
+
+      <div class="metric-row">
+        <div>
+          <div class="metric-kpi">Captain Utilization (rides/hr)<small>METRO CORRIDOR PRE-POSITIONING</small></div>
+          <div class="metric-bar-wrap"><div class="metric-bar" style="width:12%"></div></div>
+        </div>
+        <div class="metric-target">+10–15%<br><span style="font-size:10px;color:var(--grey-m)">NEAR METROS</span></div>
+      </div>
+
+      <div class="metric-row">
+        <div>
+          <div class="metric-kpi">Consumer Complaint Rate<small>SURGE-LOCKED PRICING REMOVES SURPRISE</small></div>
+          <div class="metric-bar-wrap"><div class="metric-bar" style="width:25%; background: var(--green);"></div></div>
+        </div>
+        <div class="metric-target" style="color:var(--green);">−20–30%<br><span style="font-size:10px;color:var(--grey-m)">REDUCTION</span></div>
+      </div>
+
+      <div class="metric-row">
+        <div>
+          <div class="metric-kpi">Net Promoter Score (NPS)<small>RELIABILITY + PREDICTABILITY DRIVES ADVOCACY</small></div>
+          <div class="metric-bar-wrap"><div class="metric-bar" style="width:13%; background: var(--green);"></div></div>
+        </div>
+        <div class="metric-target" style="color:var(--green);">+10–15 pts<br><span style="font-size:10px;color:var(--grey-m)">IMPROVEMENT</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Risk table -->
+  <div class="risk-table-wrap">
+    <div class="risk-table-title">RISK REGISTER + MITIGATIONS</div>
+    <table class="risk-table">
+      <thead>
+        <tr>
+          <th>RISK</th>
+          <th>LIKELIHOOD</th>
+          <th>MITIGATION</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Metro API integration delays in new cities</td>
+          <td><span class="pill lik-med">MEDIUM</span></td>
+          <td>Delhi Metro integration already live — extend existing architecture. DMRC partnership is proven.</td>
+        </tr>
+        <tr>
+          <td>City Pass pricing set too low (margin erosion)</td>
+          <td><span class="pill lik-low">LOW</span></td>
+          <td>A/B test pricing tiers on existing Power Pass cohort before full launch. Data-driven rollout.</td>
+        </tr>
+        <tr>
+          <td>Captain resistance to pre-positioning nudges</td>
+          <td><span class="pill lik-low">LOW</span></td>
+          <td>Opt-in notifications only. Show earnings uplift data in-app. Incentivize early adopter captains.</td>
+        </tr>
+        <tr>
+          <td>State-level regulatory variance (bike taxi bans)</td>
+          <td><span class="pill lik-med">MEDIUM</span></td>
+          <td>CommutIQ works with autos + cabs in non-bike-taxi states. Modular by city compliance status.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════
+     SLIDE 6 — CTA
+══════════════════════════════════════ -->
+<section class="slide" id="slide6">
+  <div class="cta-inner">
+
+    <h2 class="cta-headline">LET'S BUILD INDIA'S<br>COMMUTE FUTURE — TOGETHER.</h2>
+
+    <div class="cta-quote">
+      <p>
+        I'm actively seeking a Product or Growth Internship and Rapido feels like the place I'd want to spend my summer solving some problems at. If this strategic deck resonates with your product team's priorities, I'd be grateful for the opportunity to contribute my product thinking, user journey analysis, and mobility optimization skills to Rapido.
+      </p>
+    </div>
+
+    <div class="contact-card">
+      <div class="contact-name">KUNJ HARJAI</div>
+      <div class="contact-detail">
+        <span class="icon">✉</span> kunj.24141@sscbs.du.ac.in
+      </div>
+      <div class="contact-detail">
+        <span class="icon">🔗</span> linkedin.com/in/kunjharjai
+      </div>
+      <div class="contact-detail">
+        <span class="icon">🏛</span> SSCBS, University of Delhi
+      </div>
+    </div>
+
+    <div class="bring-grid">
+      <div class="bring-card">
+        <div class="bring-title">PRODUCT THINKING</div>
+        <div class="bring-desc">Translated 4 research pain points into a scored, evidence-backed opportunity using a weighted decision matrix.</div>
+      </div>
+      <div class="bring-card">
+        <div class="bring-title">USER JOURNEY ANALYSIS</div>
+        <div class="bring-desc">Mapped multimodal commuter behavior across both Captain and Rider sides — identified the 75% of journey Rapido misses.</div>
+      </div>
+      <div class="bring-card">
+        <div class="bring-title">MOBILITY OPTIMIZATION</div>
+        <div class="bring-desc">Built CommutIQ on Rapido's existing infrastructure — Delhi Metro API + Google Maps 95% GPS — zero greenfield build required.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Recap strip outside slide -->
+<div class="recap-strip">
+  <div class="recap-cell">
+    <span class="recap-n">01 HOOK</span>
+    <span class="recap-t">3.3M rides/day, Rapido captures 1 of 4 commute legs</span>
+  </div>
+  <div class="recap-cell">
+    <span class="recap-n">02 PROBLEM</span>
+    <span class="recap-t">Complaint surge, multimodal gap, captain churn = 3 cracks</span>
+  </div>
+  <div class="recap-cell">
+    <span class="recap-n">03 OPPORTUNITY</span>
+    <span class="recap-t">CommutIQ: uncontested, high-moat, government-aligned</span>
+  </div>
+  <div class="recap-cell">
+    <span class="recap-n">04 FEATURE</span>
+    <span class="recap-t">Metro → bike → auto chain under City Pass subscription</span>
+  </div>
+  <div class="recap-cell">
+    <span class="recap-n">05 IMPACT</span>
+    <span class="recap-t">Habit loop + switching cost + supply sync = moat</span>
+  </div>
+  <div class="recap-cell">
+    <span class="recap-n">06 CTA</span>
+    <span class="recap-t">One intern, one thesis, one ask — let's build.</span>
+  </div>
+</div>
+
+<script>
+  // Scroll progress bar
+  window.addEventListener('scroll', () => {
+    const doc = document.documentElement;
+    const scrolled = doc.scrollTop / (doc.scrollHeight - doc.clientHeight);
+    document.getElementById('progress').style.width = (scrolled * 100) + '%';
+  });
+
+  // Intersection-based animation on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.prob-card, .stat-box, .flow-step, .pass-card, .pillar-card, .metric-row, .bring-card, .quadrant, .gap-table tr').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(14px)';
+    el.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
